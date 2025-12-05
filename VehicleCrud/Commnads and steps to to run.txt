@@ -1,0 +1,47 @@
+Commnads and steps to to run
+
+vehicle-crud/
+   ├── backend/
+   └── frontend/
+👉 Go to backend folder
+
+  💠 npm init -y
+
+  💠npm install express mysql2 cors
+
+👉Create MySQL Database
+
+create database vehiclecrud;
+use vehiclecrud;
+
+
+create table vehicle(
+    id int primary key auto_increment,
+    name varchar(50),
+    price int,
+    model varchar(50),
+    regdate varchar(20)
+);
+
+👉Run backend
+ 
+
+💠cd backend
+
+💠node index.js
+
+FRONTEND
+
+Go to frontend folder 
+
+💠npm create-react-app      . or npx create-react-app for authorization issue
+💠npm install axios
+💠npm start
+
+
+
+
+
+
+
+

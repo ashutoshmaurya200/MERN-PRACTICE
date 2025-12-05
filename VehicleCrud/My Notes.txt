@@ -1,0 +1,139 @@
+My Notes
+
+👉  const app=express()
+
+express me jitney bhi api h sab leke aata h jaise put ,get,delete,listen to isliye uska object banake store kara de rhe taki ham usko use kar sake baad me
+
+ 👉 app.use(express.json())
+//jab hum data send karte h wo json ke form me hota h ye usko string form me convert karta h  
+
+
+👉import React from "react"
+// React is automatically treated as a constant
+Reaxt me hum kuch dubara reassign nhi kar sakte jaise Pehle variable banake kar rhe the
+
+
+
+1️⃣ useState kya hai?
+
+React ka hook hai jo component ke state ko manage karta hai.
+
+useState(initialValue) me initial value dete hain.
+
+Ye 2 cheeze return karta hai:
+
+const [stateVariable, setStateFunction] = useState(initialValue);
+
+
+stateVariable → current value
+
+setStateFunction → is value ko update karne ka function
+
+👉 e kya hai?
+
+e = event object
+
+Ye React ke input field me change hone pe automatically pass hota hai
+
+👉// ...form expands to
+{
+  name: "Toyota",
+  price: "",
+  model: "",
+  regdate: ""
+}
+
+// [e.target.name]: e.target.value -> "price": "2000"
+
+
+setForm({
+  ...form,                  // purane values ko copy kar do
+  [e.target.name]: e.target.value // dynamic key: price = 2000
+})
+
+
+👉axios.post("URL", BODY_DATA)
+
+
+✔ <input> → text box
+✔ placeholder → input ke andar light text
+✔ name → state update ka variable
+✔ value={form.name} → input ki value state se aati है
+✔ onChange={handleChange} → typing handle karta है
+
+
+🔥 Without brackets:
+
+Agar tum likho:
+
+setForm({ ...form, name: e.target.value })
+
+
+Toh har input ka value sirf name property me jaayega.
+
+Matlab:
+
+price input → bhi name me jaayega
+
+model input → bhi name me jaayega
+
+Pure object ka satyanash ho jayega 😂
+
+🔥 With brackets (Correct):
+setForm({ ...form, [e.target.name]: e.target.value })
+
+
+Delete By Id
+
+┌────────────────────────┐
+│  User enters ID        │
+│ (input box me ID likhe)│
+└───────────┬────────────┘
+            │ onChange fire
+            ▼
+┌────────────────────────┐
+│ React: setDeleteId()   │
+│ ID ko state me store   │
+└───────────┬────────────┘
+            │ 
+            │ User clicks "Delete"
+            ▼
+┌────────────────────────┐
+│ deleteVehicle()        │
+│ function call          │
+└───────────┬────────────┘
+            │ 
+            │ Axios DELETE request
+            ▼
+┌────────────────────────────────────────────┐
+│  axios.delete("http://localhost:9090/…")   │
+└───────────┬────────────────────────────────┘
+            │ 
+            │ Request backend ko jaati hai
+            ▼
+┌────────────────────────┐
+│ Node.js Express route  │
+│  DELETE /deleteVehicle/:id │
+└───────────┬────────────┘
+            │ 
+            │ ID extract from URL
+            ▼
+┌────────────────────────┐
+│ MySQL Query Run        │
+│ DELETE FROM vehicle    │
+│ WHERE id = ?           │
+└───────────┬────────────┘
+            │ 
+            │ Row delete hogayi
+            ▼
+┌────────────────────────┐
+│ Backend Response       │
+│ { message: "Deleted" } │
+└───────────┬────────────┘
+            │ 
+            │ Response frontend ko milta
+            ▼
+┌────────────────────────┐
+│ React receives response│
+│ alert(message)         │
+└────────────────────────┘
